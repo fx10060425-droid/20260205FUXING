@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>服勤辦法 § 4辦公時數例外情形圖卡</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', 'Noto Sans TC', sans-serif;
+            background-color: #f1f5f9;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .poster {
+            width: 800px;
+            background-color: #fffdf7; /* 溫暖米白 */
+            border-radius: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            position: relative;
+            border: 8px solid #558b2f; /* 加深為橄欖綠邊框 */
+        }
+        .pattern-bg {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(#6a1b9a 2px, transparent 2px); /* 加深紫色點點 */
+            background-size: 30px 30px;
+            opacity: 0.1;
+            z-index: 0;
+        }
+        .content {
+            position: relative;
+            z-index: 1;
+            padding: 40px;
+        }
+        .cute-shadow {
+            box-shadow: 4px 4px 0px #ffeaa7;
+        }
+        .number-pop {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+<!-- 下載按鈕區塊 -->
+<div class="mb-6 mt-4 z-10 flex gap-4">
+    <button id="downloadBtn" class="bg-[#6a1b9a] text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-[#4a148c] transition transform hover:-translate-y-1 text-xl flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+        </svg>
+        下載海報 (PNG)
+    </button>
+    <button id="downloadPdfBtn" class="bg-[#c62828] text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-[#b71c1c] transition transform hover:-translate-y-1 text-xl flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        下載海報 (PDF)
+    </button>
+</div>
+
+<div class="poster" id="posterNode">
+    <div class="pattern-bg"></div>
+    <div class="content">
+        
+        <!-- 標題區 -->
+        <div class="text-center mb-8">
+            <h1 class="text-4xl font-black text-[#2d3436] mb-2 tracking-wide">
+                <span class="text-[#6a1b9a]">🐾</span> 
+                服勤辦法 § 4 辦公時數例外情形 
+                <span class="text-[#6a1b9a]">🐾</span>
+            </h1>
+        </div>
+
+        <!-- 原則區 -->
+        <div class="bg-white border-4 border-[#6a1b9a] rounded-3xl p-4 mb-6 relative cute-shadow">
+            <div class="absolute -top-4 left-1/2 transform -translate-x-1/2 bg-[#6a1b9a] text-white px-6 py-1 rounded-full font-bold text-xl tracking-widest shadow-sm">
+                大原則
+            </div>
+            <div class="flex justify-around items-center pt-4">
+                <div class="text-center">
+                    <p class="text-gray-600 font-bold mb-1">每日工時上限</p>
+                    <div class="flex items-end justify-center gap-2 text-[#2d3436]">
+                        <span class="number-pop text-[#6a1b9a]">12</span>
+                        <span class="text-xl font-bold mb-2">小時</span>
+                    </div>
+                </div>
+                <div class="w-1 h-16 bg-gray-300 rounded"></div>
+                <div class="text-center">
+                    <p class="text-gray-600 font-bold mb-1">每月加班上限</p>
+                    <div class="flex items-end justify-center gap-2 text-[#2d3436]">
+                        <span class="number-pop text-[#6a1b9a]">60</span>
+                        <span class="text-xl font-bold mb-2">小時</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 例外情形分類 -->
+        <div class="text-center mb-6">
+            <h2 class="text-2xl font-black text-[#1565c0] inline-block border-b-4 border-[#1565c0] pb-1 tracking-widest">
+                例外情形與工時天花板
+            </h2>
+        </div>
+
+        <!-- 左右對照區 -->
+        <div class="grid grid-cols-2 gap-6 mb-8 items-stretch">
+            
+            <!-- 左側：季節性/專案 -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-[#c62828] shadow-sm flex flex-col h-full relative">
+                <div class="flex justify-center gap-3 text-3xl mb-3">🌸 📝</div>
+                <h3 class="text-center text-xl font-bold text-[#c62828] mb-5 tracking-wide min-h-[60px] flex items-center justify-center">季節性週期性<br>特殊重大專案</h3>
+                
+                <div class="bg-[#fff9f9] rounded-2xl p-4 mb-4 text-center flex-grow border border-gray-100">
+                    <p class="text-sm text-gray-600 font-bold tracking-widest mb-1">每日上限</p>
+                    <p class="text-4xl font-black text-[#c62828] tracking-wider">14 <span class="text-lg font-bold">小時</span></p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">(不可連續 3 日)</p>
+                </div>
+                <div class="bg-[#fff9f9] rounded-2xl p-4 mb-4 text-center flex-grow border border-gray-100">
+                    <p class="text-sm text-gray-600 font-bold tracking-widest mb-1">每月加班</p>
+                    <p class="text-4xl font-black text-[#c62828] tracking-wider">80 <span class="text-lg font-bold">小時</span></p>
+                </div>
+
+                <!-- 申請程序 -->
+                <div class="mt-auto pt-2">
+                    <div class="bg-[#c62828] text-white rounded-xl p-4 text-center shadow-sm">
+                        <p class="font-bold tracking-widest text-lg">事前申請同意</p>
+                        <p class="text-sm font-medium mt-1 tracking-wider text-red-100">(期限 2+1 個月)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右側：救災/突發 -->
+            <div class="bg-white rounded-3xl p-6 border-2 border-[#e65100] shadow-sm flex flex-col h-full relative">
+                <div class="flex justify-center gap-3 text-3xl mb-3">🚒 ⚠️</div>
+                <h3 class="text-center text-xl font-bold text-[#e65100] mb-5 tracking-wide min-h-[60px] flex items-center justify-center">搶救重大災難<br>緊急重大突發事件</h3>
+                
+                <div class="bg-[#fffdf7] rounded-2xl p-4 mb-4 text-center flex-grow border border-gray-100">
+                    <p class="text-sm text-gray-600 font-bold tracking-widest mb-1">每日上限</p>
+                    <p class="text-4xl font-black text-[#e65100] tracking-wider">無限制</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">(以救災時效優先)</p>
+                </div>
+                <div class="bg-[#fffdf7] rounded-2xl p-4 mb-4 text-center flex-grow border border-gray-100">
+                    <p class="text-sm text-gray-600 font-bold tracking-widest mb-1">每月加班</p>
+                    <p class="text-4xl font-black text-[#e65100] tracking-wider">無限制</p>
+                    <p class="text-sm text-gray-500 mt-2 font-medium">(3 個月上限 240 小時)</p>
+                </div>
+
+                <!-- 申請程序 -->
+                <div class="mt-auto pt-2">
+                    <div class="bg-[#e65100] text-white rounded-xl p-4 text-center shadow-sm">
+                        <p class="font-bold tracking-widest text-lg">事後報備查</p>
+                        <p class="text-sm font-medium mt-1 tracking-wider text-orange-100">(事發起 1 個月內)</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- 溫馨提醒底部 -->
+        <div class="bg-[#f1f8e9] rounded-2xl p-5 flex items-start gap-5 border-2 border-[#558b2f]">
+            <div class="text-5xl mt-1">🐰</div>
+            <div class="flex-1">
+                <p class="font-black text-[#2d3436] text-xl mb-2 tracking-wide">人事溫馨提醒：</p>
+                <p class="text-[#4b4b4b] leading-relaxed font-medium text-lg tracking-wide text-justify">
+                    啟動備查條件為：單日工時 <strong class="text-[#c62828] mx-1">> 14 小時</strong>，或 當月加班 <strong class="text-[#c62828] mx-1">> 60 小時</strong>。<br>
+                    即使在緊急狀態下，長官仍會考量大家的身心健康調配人力喔！
+                </p>
+            </div>
+        </div>
+
+        <!-- 頁尾：人事業務宣導 -->
+        <div class="text-right mt-8">
+            <span class="inline-block bg-[#558b2f] text-white px-6 py-2 rounded-full font-bold text-lg tracking-wider shadow-md">
+                復興區公所・人事業務宣導
+            </span>
+        </div>
+
+    </div>
+</div>
+
+<!-- NEW AI SECTION -->
+<div class="mt-8 mb-12 w-[800px] bg-white rounded-3xl p-6 shadow-lg border-4 border-[#6a1b9a] relative">
+    <div class="absolute -top-5 right-8 bg-[#c62828] text-white px-4 py-1 rounded-full font-bold text-sm transform rotate-3 shadow">
+        Powered by Gemini LLM API
+    </div>
+    <h2 class="text-2xl font-black text-[#2d3436] mb-3 flex items-center gap-2">
+        ✨ 吉伊卡哇法規小幫手
+    </h2>
+    <p class="text-gray-600 mb-4 font-bold">遇到特殊的排班狀況不知道怎麼算嗎？輸入您的情境，讓 AI 小幫手為您解答！</p>
+    <textarea id="ai-query" class="w-full bg-[#f1f5f9] rounded-xl p-4 border-2 border-[#558b2f] focus:outline-none focus:border-[#6a1b9a] resize-none mb-4 font-medium" rows="3" placeholder="例如：這週末舉辦區公所大型櫻花季活動，清潔隊同仁需要連續兩天上班 13 小時，這樣有違反規定嗎？需要經過什麼程序呢？"></textarea>
+    <button id="askAiBtn" class="bg-[#6a1b9a] text-white px-6 py-2 rounded-full font-bold shadow hover:bg-[#4a148c] transition flex items-center gap-2">
+        ✨ 請小幫手解答
+    </button>
+    <div id="ai-response-container" class="mt-4 hidden">
+        <div class="bg-[#fffdf7] border-2 border-[#fbc02d] rounded-xl p-5 text-[#4b4b4b] whitespace-pre-wrap font-bold leading-relaxed text-lg" id="ai-response-text"></div>
+    </div>
+</div>
+
+<!-- NEW AI SECTION -->
+<div class="mt-8 mb-12 w-[800px] bg-white rounded-3xl p-6 shadow-lg border-4 border-[#bc84ee] relative">
+    <div class="absolute -top-5 right-8 bg-[#ffb8b8] text-white px-4 py-1 rounded-full font-bold text-sm transform rotate-3">
+        Powered by Gemini LLM API
+    </div>
+    <h2 class="text-2xl font-black text-[#2d3436] mb-3 flex items-center gap-2">
+        ✨ 吉伊卡哇法規小幫手
+    </h2>
+    <p class="text-gray-600 mb-4 font-bold">遇到特殊的排班狀況不知道怎麼算嗎？輸入您的情境，讓 AI 小幫手為您解答！</p>
+    <textarea id="ai-query" class="w-full bg-[#f1f5f9] rounded-xl p-4 border-2 border-[#dcfd8b] focus:outline-none focus:border-[#bc84ee] resize-none mb-4 font-medium" rows="3" placeholder="例如：這週末舉辦區公所大型櫻花季活動，清潔隊同仁需要連續兩天上班 13 小時，這樣有違反規定嗎？需要經過什麼程序呢？"></textarea>
+    <button id="askAiBtn" class="bg-[#bc84ee] text-white px-6 py-2 rounded-full font-bold shadow hover:bg-[#a26bd4] transition flex items-center gap-2">
+        ✨ 請小幫手解答
+    </button>
+        <div id="ai-response-container" class="mt-4 hidden">
+        <div class="bg-[#fffdf7] border-2 border-[#fbc02d] rounded-xl p-5 text-[#4b4b4b] whitespace-pre-wrap font-bold leading-relaxed text-lg" id="ai-response-text"></div>
+    </div>
+</div>
+
+<script>
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+        const btn = this;
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = '⏳ 處理中...';
+        btn.disabled = true;
+
+        const poster = document.getElementById('posterNode');
+        
+        html2canvas(poster, { 
+            scale: 2, // 提高解析度
+            backgroundColor: '#fffdf7',
+            useCORS: true
+        }).then(canvas => {
+            const link = document.createElement('a');
+            link.download = '服勤辦法第4條_辦公時數例外情形圖卡.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+            
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+        }).catch(err => {
+            console.error(err);
+            alert('下載發生錯誤，請重試。');
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+        });
+    });
+
+    // PDF 下載邏輯
+    document.getElementById('downloadPdfBtn').addEventListener('click', function() {
+        const btn = this;
+        const originalContent = btn.innerHTML;
+        btn.innerHTML = '⏳ 處理中...';
+        btn.disabled = true;
+
+        const poster = document.getElementById('posterNode');
+        const pdfWidth = poster.offsetWidth;
+        const pdfHeight = poster.offsetHeight;
+        
+        html2canvas(poster, { 
+            scale: 2, // 提高解析度
+            backgroundColor: '#fffdf7',
+            useCORS: true
+        }).then(canvas => {
+            const imgData = canvas.toDataURL('image/png');
+            const { jsPDF } = window.jspdf;
+            
+            // 建立與 DOM 元素大小相同的 PDF，完美適應海報比例
+            const pdf = new jsPDF('p', 'pt', [pdfWidth, pdfHeight]);
+            pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+            pdf.save('服勤辦法第4條_辦公時數例外情形圖卡.pdf');
+            
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+        }).catch(err => {
+            console.error(err);
+            alert('下載 PDF 發生錯誤，請重試。');
+            btn.innerHTML = originalContent;
+            btn.disabled = false;
+        });
+    });
+
+    // Gemini API LLM Integration
+    const apiKey = "";
+    
+    async function askGemini(question) {
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+        const systemPrompt = "你是一個可愛、溫柔的台灣人事法規小幫手（風格類似吉伊卡哇）。請根據「公務人員服勤辦法第4條」的規定（一般每日上限12小時/每月60小時；季節性或重大專案每日上限14小時且不可連續3日，每月80小時，須事前同意期限2+1個月；搶救重大災難或突發事件每日與每月無限制，但須於1個月內事後備查，且條件為單日>14或當月>60）來回答使用者的排班與工時問題。語氣要親切、充滿關心，多使用可愛的 emoji (如 🐾, 🌸, ✨, 🐰, 🐻)。回答要精確且條理分明。如果問題超出法規範圍，請溫柔地提醒請洽詢人事室。";
+
+        const payload = {
+            contents: [{ parts: [{ text: question }] }],
+            systemInstruction: { parts: [{ text: systemPrompt }] }
+        };
+
+        let retries = 5;
+        let delay = 1000;
+
+        for (let i = 0; i < retries; i++) {
+            try {
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                const data = await response.json();
+                return data.candidates?.[0]?.content?.parts?.[0]?.text || "小幫手目前有點小故障，請稍後再試喔 🐾";
+            } catch (error) {
+                if (i === retries - 1) {
+                    console.error("Gemini API Error:", error);
+                    return "連線好像有點問題呢，請稍後再試試看喔 🐰💦";
+                }
+                await new Promise(res => setTimeout(res, delay));
+                delay *= 2;
+            }
+        }
+    }
+
+    document.getElementById('askAiBtn').addEventListener('click', async () => {
+        const queryInput = document.getElementById('ai-query');
+        const query = queryInput.value.trim();
+        if (!query) return;
+
+        const btn = document.getElementById('askAiBtn');
+        const originalBtnText = btn.innerHTML;
+        btn.innerHTML = '⏳ 小幫手努力翻法規中...';
+        btn.disabled = true;
+
+        const responseContainer = document.getElementById('ai-response-container');
+        const responseText = document.getElementById('ai-response-text');
+        
+        responseContainer.classList.remove('hidden');
+        responseText.innerHTML = '<span class="animate-pulse">🌸 稍等一下下喔，小幫手正在為您解答...</span>';
+
+        const answer = await askGemini(query);
+        
+        responseText.innerHTML = answer;
+        btn.innerHTML = originalBtnText;
+        btn.disabled = false;
+    });
+</script>
+</body>
+</html>
